@@ -1,8 +1,8 @@
 # manim-emoji
 
-Lazy, versioned emoji assets for Manim.
+This plugin provides `Emoji` mobjects for ManimCE. 
 
-`manim-emoji` downloads only the emoji graphics a scene actually uses and stores them in the project's Manim assets directory rather than inside the installed package. It ships first-class providers for three openly licensed sets:
+`manim-emoji` downloads only the emoji graphics a scene actually uses and stores them in the project's Manim assets directory rather than inside the installed package. It ships providers for three openly licensed sets:
 
 | Set | Default version | SVG | PNG | Graphics licence |
 | --- | --- | --- | --- | --- |
@@ -10,14 +10,6 @@ Lazy, versioned emoji assets for Manim.
 | Twemoji | `v17.0.3` | yes | 72 | CC BY 4.0 |
 | OpenMoji | `17.0.0` | yes | 72, 618 | CC BY-SA 4.0 |
 
-The provider/registration API is public so users can register other emoji collections themselves without `manim-emoji` distributing or endorsing those assets.
-
-## Development with `uv`
-
-```bash
-uv sync
-uv run pytest
-```
 
 ## Basic use
 
@@ -36,7 +28,7 @@ SVG is the default and produces an `SVGMobject` child. PNG produces an `ImageMob
 
 ```python
 Emoji("😀", format="svg")
-Emoji("😀", format="png")  # provider-specific default resolution
+Emoji("😀", format="png")
 Emoji("😀", format="png", resolution=128)
 ```
 
@@ -246,17 +238,3 @@ uv run manim-emoji versions --set twemoji
 uv run manim-emoji info --set openmoji
 uv run manim-emoji cache
 ```
-
-## Licensing of downloaded artwork
-
-The Python package does not vendor complete emoji collections; it downloads individual requested assets from their upstream projects. Users remain responsible for satisfying the relevant artwork licence, including attribution requirements.
-
-- **Noto Emoji** image resources: Apache-2.0. See the upstream Noto Emoji SVG licence.
-- **Twemoji** graphics: CC BY 4.0. Twemoji specifically requests attribution in a README, About/legal section, footer, or similar location.
-- **OpenMoji** graphics: CC BY-SA 4.0. OpenMoji requires attribution and its ShareAlike terms apply to adaptations of the artwork.
-
-Use `manim-emoji info --set <name>` to inspect the licence metadata recorded for a built-in provider.
-
-## Lock file
-
-Run `uv lock` (or simply `uv sync`) on a networked development machine to create/update `uv.lock`. The source archive intentionally does not contain a hand-written lock file.
